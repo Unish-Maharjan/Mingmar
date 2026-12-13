@@ -1,3 +1,74 @@
+# Design Consistency Rules
+
+1. Always follow the existing design system.
+2. Never introduce new colors, fonts or typography scales without approval.
+3. Reuse existing UI components whenever possible.
+4. Follow the established spacing and container system.
+5. Maintain consistent button, card and form styling.
+6. Keep border radii and shadows consistent.
+7. Follow existing responsive design conventions.
+8. Reuse established animation patterns and timing.
+9. Do not redesign existing components when implementing unrelated sections.
+10. Before creating a new component, inspect whether an equivalent component already exists.
+
+## Frontend Code Simplicity Rules
+
+### 1. Keep Tailwind Classes Minimal
+- Use only the Tailwind classes necessary to achieve the intended design.
+- Avoid unnecessary utility classes and excessive class combinations.
+- Do not add accessibility, animation, or interaction utilities unless they serve a specific requirement.
+- Prefer readable, short className strings.
+
+### 2. Avoid Unnecessary Classes
+Do not automatically add:
+- `focus-visible:*`
+- `motion-reduce:*`
+- `active:*`
+- `group-focus:*`
+- `focus-within:*`
+- `outline-*`
+- `ring-*`
+- `transition-all`
+- `will-change-*`
+- Excessive opacity and hover combinations.
+
+Only use these when explicitly needed for the component's functionality or accessibility.
+
+### 3. Accessibility
+- Keep semantic HTML elements.
+- Use appropriate `aria-label` when necessary.
+- Do not sacrifice essential keyboard accessibility.
+- Avoid redundant ARIA attributes.
+
+### 4. Styling Philosophy
+- Prioritize clean, minimal, maintainable code.
+- Avoid overengineering simple components.
+- Use existing project design tokens and color variables.
+- Do not introduce unnecessary design patterns.
+- Prefer simple hover effects over complicated interaction styling.
+
+### 5. Code Quality
+- Write code as an experienced frontend developer would.
+- Keep components readable and straightforward.
+- Do not add code just to make components appear more sophisticated.
+- Every Tailwind class must have a clear purpose.
+
+## Before Implementation
+
+- Inspect the existing design tokens.
+- Review relevant reusable components.
+- Understand the page's existing visual hierarchy.
+- Identify the design patterns to reuse.
+- Make only the changes required by the task.
+
+## After Implementation
+
+- Check typography consistency.
+- Check spacing consistency.
+- Check color consistency.
+- Check responsive behavior.
+- Check that existing components have not been unnecessarily modified.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

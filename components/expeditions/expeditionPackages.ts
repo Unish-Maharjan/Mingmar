@@ -1,0 +1,93 @@
+import type { TrekkingCardProps } from "@/components/ui/Trekkingcard";
+
+export type ExpeditionLevel = "6000s" | "8000s";
+export type ExpeditionFilter = "all" | ExpeditionLevel;
+
+export type ExpeditionPackage = TrekkingCardProps & {
+  level: ExpeditionLevel;
+};
+
+export const expeditionPackages: ExpeditionPackage[] = [
+  {
+    title: "Everest Expedition",
+    location: "Khumbu Region",
+    image: "/mingmar%20images/ebc-view.jpeg",
+    imageAlt: "Tents and glacier beneath the mountains at Everest Base Camp.",
+    href: "/expedition/everest-expedition",
+    distance: "120 km",
+    elevation: "8,848.86 m",
+    duration: "60-65 days",
+    difficulty: "Extreme",
+    difficultyScale: 5,
+    badge: "Iconic",
+    level: "8000s",
+  },
+  {
+    title: "Ama Dablam Expedition",
+    location: "Khumbu Region",
+    image: "/mingmar%20images/mardi-himal.jpeg",
+    imageAlt: "A trekker approaching a dramatic Himalayan mountain peak.",
+    href: "/expedition/ama-dablam",
+    distance: "65 km",
+    elevation: "6,812 m",
+    duration: "30-35 days",
+    difficulty: "Very Challenging",
+    difficultyScale: 5,
+    badge: "Popular",
+    level: "6000s",
+  },
+  {
+    title: "Manaslu Expedition",
+    location: "Manaslu Region",
+    image: "/mingmar%20images/manaslu.jpeg",
+    imageAlt: "A turquoise lake surrounded by the Manaslu mountains.",
+    href: "/expedition/manaslu-expedition",
+    distance: "85 km",
+    elevation: "8,163 m",
+    duration: "45-50 days",
+    difficulty: "Extreme",
+    difficultyScale: 5,
+    level: "8000s",
+  },
+  {
+    title: "Island Peak Climbing",
+    location: "Everest Region",
+    image: "/mingmar%20images/annapurna.jpg.jpeg",
+    imageAlt: "Snow-covered Himalayan peaks above a mountain valley.",
+    href: "/expedition/island-peak",
+    distance: "55 km",
+    elevation: "6,189 m",
+    duration: "18-20 days",
+    difficulty: "Challenging",
+    difficultyScale: 4,
+    badge: "Adventure",
+    level: "6000s",
+  },
+  {
+    title: "Mera Peak Climbing",
+    location: "Hinku Valley",
+    image: "/mingmar%20images/lantang.jpeg",
+    imageAlt: "A traveler facing snow-covered Himalayan peaks.",
+    href: "/expedition/mera-peak",
+    distance: "65 km",
+    elevation: "6,476 m",
+    duration: "18-21 days",
+    difficulty: "Challenging",
+    difficultyScale: 4,
+    level: "6000s",
+  },
+  {
+    title: "Lobuche East Climbing",
+    location: "Khumbu Region",
+    image: "/mingmar%20images/upper-mustang.jpeg",
+    imageAlt: "Rocky Himalayan mountain terrain beneath a dramatic mountain skyline.",
+    href: "/expedition/lobuche-east",
+    distance: "50 km",
+    elevation: "6,119 m",
+    duration: "18-20 days",
+    difficulty: "Challenging",
+    difficultyScale: 4,
+    badge: "Featured",
+    level: "6000s",
+  },
+];

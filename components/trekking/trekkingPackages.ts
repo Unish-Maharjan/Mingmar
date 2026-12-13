@@ -1,0 +1,93 @@
+import type { TrekkingCardProps } from "@/components/ui/Trekkingcard";
+
+export type TrekLevel = "beginner" | "intermediate" | "expert";
+export type TrekFilter = "all" | TrekLevel;
+
+export type TrekPackage = TrekkingCardProps & {
+  level: TrekLevel;
+};
+
+export const trekkingPackages: TrekPackage[] = [
+  {
+    title: "Everest Base Camp",
+    location: "Everest Region",
+    image: "/mingmar%20images/ebc-view.jpeg",
+    imageAlt: "Tents and glacier beneath the mountains at Everest Base Camp.",
+    href: "/trekking/everest-base-camp",
+    distance: "130 km",
+    elevation: "5,545 m",
+    duration: "14 days",
+    difficulty: "Challenging",
+    difficultyScale: 4,
+    badge: "Popular",
+    level: "expert",
+  },
+  {
+    title: "Annapurna Base Camp",
+    location: "Annapurna Region",
+    image: "/mingmar%20images/annapurna.jpg.jpeg",
+    imageAlt: "Snow-covered Annapurna peaks above a mountain valley.",
+    href: "/trekking/annapurna-base-camp",
+    distance: "85 km",
+    elevation: "4,130 m",
+    duration: "14 days",
+    difficulty: "Moderate",
+    difficultyScale: 3,
+    badge: "Popular",
+    level: "intermediate",
+  },
+  {
+    title: "Langtang Valley",
+    location: "Langtang Region",
+    image: "/mingmar%20images/lantang.jpeg",
+    imageAlt: "A traveler facing snow-covered Himalayan peaks.",
+    href: "/trekking/langtang-valley",
+    distance: "75 km",
+    elevation: "3,870 m",
+    duration: "6-7 days",
+    difficulty: "Moderate",
+    difficultyScale: 3,
+    level: "intermediate",
+  },
+  {
+    title: "Manaslu Circuit",
+    location: "Manaslu Region",
+    image: "/mingmar%20images/manaslu.jpeg",
+    imageAlt: "A turquoise lake surrounded by the Manaslu mountains.",
+    href: "/trekking/manaslu-circuit",
+    distance: "130 km",
+    elevation: "5,106 m",
+    duration: "14 days",
+    difficulty: "Moderate to strenuous",
+    difficultyScale: 5,
+    badge: "Popular",
+    level: "expert",
+  },
+  {
+    title: "Upper Mustang",
+    location: "Mustang Region",
+    image: "/mingmar%20images/upper-mustang.jpeg",
+    imageAlt: "Rocky cliffs and a village landscape in Upper Mustang.",
+    href: "/trekking/upper-mustang",
+    distance: "140 km",
+    elevation: "4,280 m",
+    duration: "16 days",
+    difficulty: "Easy to moderate",
+    difficultyScale: 2,
+    level: "beginner",
+  },
+  {
+    title: "Mardi Himal Trek",
+    location: "Annapurna Region",
+    image: "/mingmar%20images/mardi-himal.jpeg",
+    imageAlt: "A trekker walking toward a Himalayan peak.",
+    href: "/trekking/mardi-himal",
+    distance: "45 km",
+    elevation: "4,200 m",
+    duration: "9 days",
+    difficulty: "Easy to moderate",
+    difficultyScale: 2,
+    badge: "Popular",
+    level: "beginner",
+  },
+];
