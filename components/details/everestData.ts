@@ -136,7 +136,7 @@ export const GALLERY_IMAGES = [
     alt: "Khumbu valley trail leading toward snow-capped Himalayan peaks",
   },
   {
-    src: "/about/ourstory/story-1.webp",
+    src: "/images/about.png",
     alt: "High-altitude prayer flags along the Everest Base Camp route",
   },
   {
