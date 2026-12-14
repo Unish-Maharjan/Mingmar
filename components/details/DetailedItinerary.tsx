@@ -10,8 +10,8 @@ const DAY_IMAGES = [
   "/images/hero-1.jpg",
   "/images/trekking-hero.jpg",
   "/images/mountain.png",
-  "/images/about.jpg",
-  "/images/Twilight Himalayan Peaks and Prayer Flags.png",
+  "/images/about.png",
+  "/images/about.png",
 ];
 
 export default function DetailedItinerary({

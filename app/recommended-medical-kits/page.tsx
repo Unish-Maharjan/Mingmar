@@ -129,7 +129,7 @@ export default function RecommendedMedicalKitsPage() {
           fill
           priority
           sizes="100vw"
-          src="/images/Twilight Himalayan Peaks and Prayer Flags.png"
+          src="/images/about.png"
         />
         <div
           aria-hidden="true"

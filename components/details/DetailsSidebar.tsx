@@ -116,7 +116,7 @@ export default function DetailsSidebar({
             className="group relative block h-28 w-full overflow-hidden bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <Image
-              src="/images/mountain.png"
+              src="/images/route.webp"
               alt={`${title} route map preview`}
               fill
               sizes="(min-width: 1024px) 28vw, 92vw"

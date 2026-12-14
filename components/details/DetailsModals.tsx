@@ -8,7 +8,7 @@ import Button from "@/components/ui/Button";
 export function RouteMapModal({
   onClose,
   title = "Everest Base Camp",
-  image = "/images/mountain.png",
+  image = "/images/route.webp",
 }: {
   onClose: () => void;
   title?: string;

@@ -4,53 +4,53 @@ const columns = [
   {
     offset: true,
     images: [
-      { src: "/images/help/help-1.jfif", alt: "Himalayan community support" },
-      { src: "/images/help/help-2.jfif", alt: "Local mountain village outreach" },
+      { src: "/images/help/help-1.webp", alt: "Himalayan community support" },
+      { src: "/images/help/help-2.webp", alt: "Local mountain village outreach" },
     ],
   },
   {
     offset: false,
     images: [
-      { src: "/images/help/help-3.jfif", alt: "Trekking team in the Himalayas" },
-      { src: "/images/help/help-4.jfif", alt: "Supporting mountain families" },
+      { src: "/images/help/help-3.webp", alt: "Trekking team in the Himalayas" },
+      { src: "/images/help/help-4.webp", alt: "Supporting mountain families" },
     ],
   },
   {
     offset: true,
     images: [
-      { src: "/images/help/help-5.jfif", alt: "Education and trail initiatives" },
+      { src: "/images/help/help-5.webp", alt: "Education and trail initiatives" },
     ],
   },
   {
     offset: false,
     images: [
-      { src: "/images/help/help-6.jfif", alt: "High-altitude expedition team" },
+      { src: "/images/help/help-6.webp", alt: "High-altitude expedition team" },
     ],
   },
   {
     offset: true,
     images: [
-      { src: "/images/help/help-7.jfif", alt: "Community gathering in Nepal" },
+      { src: "/images/help/help-7.webp", alt: "Community gathering in Nepal" },
     ],
   },
   {
     offset: false,
     images: [
-      { src: "/images/help/help-8.jfif", alt: "Himalayan peaks and local life" },
+      { src: "/images/help/help-8.webp", alt: "Himalayan peaks and local life" },
     ],
   },
   {
     offset: true,
     images: [
-      { src: "/images/help/help-1.jfif", alt: "Mountain trail stewardship" },
-      { src: "/images/help/help-3.jfif", alt: "Local guides and porters" },
+      { src: "/images/help/help-1.webp", alt: "Mountain trail stewardship" },
+      { src: "/images/help/help-3.webp", alt: "Local guides and porters" },
     ],
   },
   {
     offset: false,
     images: [
-      { src: "/images/help/help-5.jfif", alt: "Himalayan heritage and culture" },
-      { src: "/images/help/help-7.jfif", alt: "Giving back to mountain regions" },
+      { src: "/images/help/help-5.webp", alt: "Himalayan heritage and culture" },
+      { src: "/images/help/help-7.webp", alt: "Giving back to mountain regions" },
     ],
   },
 ];
