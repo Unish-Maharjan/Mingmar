@@ -32,11 +32,10 @@ export default function Header() {
 
       <div className="flex shrink-0 items-center gap-2">
         <Button
-          className="h-9 gap-2 px-3 py-0 text-xs hover:bg-[#E5AD00] sm:px-4"
+          className="max-lg:hidden h-9 gap-2 px-3 py-0 text-xs hover:bg-[#E5AD00] sm:px-4"
           href="/customize-trip"
         >
-          <span className="sm:hidden">Plan trip</span>
-          <span className="hidden sm:inline">Plan your trip</span>
+          Plan your trip
         </Button>
 
         <details className="relative lg:hidden">
@@ -53,6 +52,12 @@ export default function Header() {
             className="absolute right-0 top-full z-10 mt-3 max-h-[calc(100dvh-6rem)] w-72 overflow-y-auto rounded-2xl border border-[#E5E5E5] bg-[#FFF8E6] p-4 shadow-md"
           >
             <NavigationLinks mobile />
+            <Button
+              className="mt-4 w-full py-2.5 text-xs"
+              href="/customize-trip"
+            >
+              Plan your trip
+            </Button>
           </nav>
         </details>
       </div>
