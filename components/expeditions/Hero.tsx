@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function Hero() {
   return (
-    <section className="relative isolate flex min-h-[110dvh] items-center overflow-hidden bg-[#1A1A1A] text-white">
+    <section className="relative isolate flex min-h-[110dvh] items-center overflow-hidden bg-[#1C1C1C] text-white">
       <Image
         alt="Himalayan peaks glowing in the last light of sunset"
         className="object-cover object-center"
@@ -12,7 +12,7 @@ export default function Hero() {
         sizes="100vw"
         src="/images/team-1.jpg"
       />
-      <div aria-hidden="true" className="absolute inset-0 bg-[#1A1A1A]/35" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[#1C1C1C]/35" />
 
       <svg
         aria-hidden="true"
@@ -34,7 +34,7 @@ export default function Hero() {
         </h1>
         <Link
           className="mt-8 inline-flex bg-primary rounded-full px-6 py-3 text-sm font-semibold 
-          text-[#1A1A1A] transition-colors hover:bg-white"
+          text-[#1C1C1C] transition-colors hover:bg-[#FFF8E6]"
           href="/contact"
         >
           Plan your trip

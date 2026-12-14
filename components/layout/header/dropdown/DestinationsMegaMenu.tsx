@@ -18,7 +18,7 @@ function DestinationsPanel() {
     ) ?? nepalAdventures[0];
 
   return (
-    <div className="grid gap-6 md:grid-cols-[0.8fr_1.2fr_2.4fr] lg:gap-8">
+    <div className="grid gap-6 md:grid-cols-[0.8fr_1.2fr_2.4fr] lg:gap-12">
       <section>
         <h2 className="mb-4 text-xs font-semibold uppercase tracking-wide text-[#666666]">
           Destinations
@@ -26,7 +26,7 @@ function DestinationsPanel() {
         <button
           aria-controls="nepal-adventures"
           aria-expanded="true"
-          className="flex w-full items-center justify-between border-l-2 border-primary bg-[#F5F5F5] px-3 py-3 text-left text-sm font-semibold text-[#1A1A1A]"
+          className="flex w-full items-center justify-between border-l-2 border-primary bg-[#FFF8E6] px-3 py-3 text-left text-sm font-semibold text-[#1C1C1C]"
           onFocus={() => setSelectedAdventure("trekking")}
           onMouseEnter={() => setSelectedAdventure("trekking")}
           type="button"
@@ -49,8 +49,8 @@ function DestinationsPanel() {
                 <Link
                   className={`flex w-full items-center justify-between px-3 py-3 text-left text-sm ${
                     isActive
-                      ? "border-l-2 border-primary bg-[#F5F5F5] font-semibold text-[#1A1A1A]"
-                      : "border-l-2 border-transparent text-[#666666] hover:bg-[#F5F5F5] hover:text-[#1A1A1A]"
+                      ? "border-l-2 border-primary bg-[#FFF8E6] font-semibold text-[#1C1C1C]"
+                      : "border-l-2 border-transparent text-[#666666] hover:bg-[#FFF8E6] hover:text-[#1C1C1C]"
                   }`}
                   onFocus={() => setSelectedAdventure(adventure.id)}
                   onMouseEnter={() => setSelectedAdventure(adventure.id)}
@@ -70,18 +70,13 @@ function DestinationsPanel() {
           {activeAdventure.label} · Packages
         </h2>
         <ul className="max-h-[55vh] overflow-y-auto">
-          {activeAdventure.packages.map((item) => (
+          {activeAdventure.packages.slice(0, 4).map((item) => (
             <li className="border-b border-[#E5E5E5] last:border-b-0" key={item.href}>
               <Link
-                className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 px-2 py-3 text-sm text-[#1A1A1A] hover:bg-[#F5F5F5]"
+                className="grid grid-cols-[1fr_auto] items-center gap-x-4 px-2 py-4 text-sm text-[#1C1C1C] hover:bg-[#FFF8E6]"
                 href={item.href}
               >
-                <span className="flex min-w-0 flex-wrap items-baseline gap-x-2">
-                  <span>{item.label}</span>
-                  <span className="text-xs text-[#666666]">
-                    {item.location}
-                  </span>
-                </span>
+                <span>{item.label}</span>
                 {item.duration && (
                   <span className="text-right text-xs text-[#666666]">
                     {item.duration}
@@ -92,7 +87,7 @@ function DestinationsPanel() {
           ))}
         </ul>
         <Link
-          className="mt-4 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-3 text-xs font-semibold text-[#1A1A1A] hover:bg-[#E5AD00]"
+          className="mt-4 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-3 text-xs font-semibold text-[#1C1C1C] hover:bg-[#F5B700]"
           href={activeAdventure.href}
         >
           {activeAdventure.viewAllLabel}

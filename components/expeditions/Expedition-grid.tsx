@@ -1,6 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { Pagination } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
+import "swiper/css/pagination";
 import TrekkingCard from "@/components/ui/Trekkingcard";
 import { expeditionPackages, type ExpeditionFilter } from "./expeditionPackages";
 
@@ -22,11 +26,11 @@ export default function ExpeditionGrid() {
   return (
     <section
       aria-labelledby="expedition-packages-heading"
-      className="bg-white py-16 sm:py-20 lg:py-24"
+      className="bg-[#FFF8E6] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1460px] px-5 sm:px-8 lg:px-16">
         <h2
-          className="text-center text-3xl font-semibold uppercase text-[#1A1A1A] sm:text-4xl"
+          className="text-center text-3xl font-semibold uppercase text-[#1C1C1C] sm:text-4xl"
           id="expedition-packages-heading"
         >
           Explore Expedition Packages
@@ -48,8 +52,8 @@ export default function ExpeditionGrid() {
                 aria-pressed={isActive}
                 className={`border px-4 py-2 text-sm ${
                   isActive
-                    ? "border-primary bg-primary font-semibold text-[#1A1A1A]"
-                    : "border-[#E5E5E5] text-[#1A1A1A] hover:bg-[#F5F5F5]"
+                    ? "border-primary bg-primary font-semibold text-[#1C1C1C]"
+                    : "border-[#E5E5E5] text-[#1C1C1C] hover:bg-[#FFF8E6]"
                 }`}
                 key={filter.id}
                 onClick={() => setActiveFilter(filter.id)}
@@ -61,9 +65,37 @@ export default function ExpeditionGrid() {
           })}
         </div>
 
-        <div className="mt-8 grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 sm:hidden">
+          <Swiper
+            className="!pb-12 [&_.swiper-pagination]:!bottom-0"
+            modules={[Pagination]}
+            pagination={{ clickable: true }}
+            slidesPerView={1}
+            spaceBetween={16}
+            style={
+              {
+                "--swiper-pagination-color": "var(--primary)",
+              } as React.CSSProperties
+            }
+          >
+            {visibleExpeditions.map((expedition) => (
+              <SwiperSlide key={expedition.title}>
+                <TrekkingCard
+                  {...expedition}
+                  href="/trekking/upper-mustang"
+                />
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </div>
+
+        <div className="mt-8 hidden grid-cols-1 items-start gap-6 sm:grid sm:grid-cols-2 lg:grid-cols-3">
           {visibleExpeditions.map((expedition) => (
-            <TrekkingCard key={expedition.title} {...expedition} />
+            <TrekkingCard
+              key={expedition.title}
+              {...expedition}
+              href="/trekking/upper-mustang"
+            />
           ))}
         </div>
       </div>

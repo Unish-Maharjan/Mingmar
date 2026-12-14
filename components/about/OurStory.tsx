@@ -14,7 +14,7 @@ export default function OurStory() {
             OUR STORY
           </p>
           <h2
-            className="mt-5 max-w-2xl font-sans text-3xl font-semibold leading-tight tracking-tight text-[#1A1A1A] sm:text-4xl lg:text-5xl"
+            className="mt-5 max-w-2xl font-sans text-3xl font-semibold leading-tight tracking-tight text-[#1C1C1C] sm:text-4xl lg:text-5xl"
             id="our-story-heading"
           >
             Every Great Journey Has a Beginning.
@@ -29,14 +29,14 @@ export default function OurStory() {
             sizes="(max-width: 639px) 100vw, (max-width: 1023px) 92vw, 82vw"
             src="/mingmar%20images/namche-bazar.webp"
           />
-          <figcaption className="absolute bottom-4 left-4 bg-white px-3 py-2 text-xs text-[#1A1A1A]">
+          <figcaption className="absolute bottom-4 left-4 bg-[#FFF8E6] px-3 py-2 text-xs text-[#1C1C1C]">
             Namche Bazaar · Khumbu Region
           </figcaption>
         </figure>
 
         <div className="mt-9 grid gap-7 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
           <div className="max-w-md">
-            <p className="font-sans text-xl font-medium leading-8 text-[#1A1A1A]">
+            <p className="font-sans text-xl font-medium leading-8 text-[#1C1C1C]">
               The Himalayas have always been more than mountains.
             </p>
             <p className="mt-3 text-sm leading-7 text-[#666666] sm:text-base">

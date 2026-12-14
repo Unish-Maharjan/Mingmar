@@ -23,7 +23,7 @@ export type ButtonProps = LinkButtonProps | NativeButtonProps;
 
 const variantClasses = {
   primary:
-    "inline-flex items-center justify-center rounded-full bg-primary px-8 py-3.5 text-base font-semibold leading-none text-[#1A1A1A] transition-colors hover:bg-white",
+    "inline-flex items-center justify-center rounded-full bg-primary px-8 py-3.5 text-base font-semibold leading-none text-[#1C1C1C] outline outline-2 outline-offset-2 outline-transparent transition-all duration-300 hover:bg-[#FFF8E6] hover:outline-[#1C1C1C] focus-visible:outline-[#1C1C1C]",
 } satisfies Record<NonNullable<ButtonProps["variant"]>, string>;
 
 export default function Button(props: ButtonProps) {

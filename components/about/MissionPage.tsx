@@ -1,4 +1,12 @@
+"use client";
+
+import { useRef } from "react";
 import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 
 export interface MissionItem {
@@ -17,7 +25,7 @@ export interface MissionItem {
 export const STATIC_MISSIONS: MissionItem[] = [
   {
     id: "mission",
-    title: "Our Mission",
+    title: "My Mission",
     text: "To create meaningful and thoughtfully organized adventures through local expertise, genuine hospitality, and a commitment to responsible travel, ensuring every journey brings travellers closer to Nepal's landscapes, culture, and communities.",
     image: "/images/trekking-hero.jpg",
     alt: "Trekkers hiking a high-altitude ridge trail toward snow-capped peaks in Nepal",
@@ -25,7 +33,7 @@ export const STATIC_MISSIONS: MissionItem[] = [
   },
   {
     id: "vision",
-    title: "Our Vision",
+    title: "My Vision",
     text: "To become a trusted name in Nepal's adventure tourism, inspiring people from around the world to discover the beauty of the Himalayas, embrace new perspectives, and connect meaningfully with the places and people they encounter.",
     image: "/images/trekking-hero.jpg",
     alt: "Traditional Nepalese stone mountain village along a misty stone-paved trail",
@@ -41,12 +49,41 @@ export default function MissionPage({
 }: {
   missions?: MissionItem[];
 }) {
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      gsap.utils.toArray<HTMLElement>(".mission-parallax").forEach((container) => {
+        const img = container.querySelector(".mission-parallax-img");
+        if (!img) return;
+
+        gsap.fromTo(
+          img,
+          { yPercent: -30 },
+          {
+            yPercent: 30,
+            ease: "none",
+            scrollTrigger: {
+              trigger: container,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+            },
+          },
+        );
+      });
+    },
+    { scope: sectionRef },
+  );
+
   return (
-    <div className="w-full bg-white">
+    <div className="w-full bg-[#FFF8E6]" ref={sectionRef}>
      
       <section
         aria-label="Our missions"
-        className="bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-28"
+        className="bg-[#FFF8E6] px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-28"
       >
         <ol className="mx-auto flex max-w-[1300px] flex-col gap-20 lg:gap-28">
           {missions.map((mission, i) => (
@@ -55,13 +92,13 @@ export default function MissionPage({
               className="grid items-center gap-10 md:grid-cols-2 lg:gap-20"
             >
               <div className={i % 2 === 1 ? "md:order-2" : undefined}>
-                <div className="group relative aspect-[4/3] w-full overflow-hidden bg-slate-200">
+                <div className="mission-parallax group relative aspect-[4/3] w-full overflow-hidden bg-slate-200">
                   <Image
                     src={mission.image}
                     alt={mission.alt}
                     fill
                     sizes="(min-width: 768px) 45vw, 92vw"
-                    className="object-cover"
+                    className="mission-parallax-img scale-120 object-cover"
                   />
                 </div>
                 {mission.gallery.length > 0 && (

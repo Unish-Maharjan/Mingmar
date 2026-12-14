@@ -1,4 +1,10 @@
+"use client";
+
 import Image from "next/image";
+import { Pagination } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
+import "swiper/css/pagination";
 
 const expeditions = [
   {
@@ -28,21 +34,56 @@ export default function Expedition() {
   return (
     <section
       aria-labelledby="expeditions-heading"
-      className="bg-white py-20 sm:py-24"
+      className="bg-[#FFF8E6] py-20 sm:py-24"
       id="expeditions"
     >
       <div className="mx-auto max-w-[1460px]  px-5 sm:px-8 lg:px-16">
         <h2
-          className="mb-8 text-2xl font-semibold text-[#1A1A1A]"
+          className="mb-8 text-3xl font-bold text-[#1C1C1C] sm:text-4xl"
           id="expeditions-heading"
         >
           Himalayan Expeditions
         </h2>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="md:hidden">
+          <Swiper
+            className="!pb-12 [&_.swiper-pagination]:!bottom-0"
+            modules={[Pagination]}
+            pagination={{ clickable: true }}
+            slidesPerView={1}
+            spaceBetween={16}
+            style={
+              {
+                "--swiper-pagination-color": "var(--primary)",
+              } as React.CSSProperties
+            }
+          >
+            {expeditions.map((expedition) => (
+              <SwiperSlide key={expedition.name}>
+                <article id={expedition.id}>
+                  <div className="relative aspect-[3/4] overflow-hidden rounded-md bg-[#FFF8E6]">
+                    <Image
+                      alt={expedition.imageAlt}
+                      className="object-cover"
+                      fill
+                      sizes="100vw"
+                      src={expedition.image}
+                    />
+                  </div>
+                  <p className="mt-4 text-xs text-[#666666]">{expedition.region}</p>
+                  <h3 className="mt-1 text-xl font-semibold text-[#1C1C1C]">
+                    {expedition.name}
+                  </h3>
+                </article>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </div>
+
+        <div className="hidden grid-cols-1 gap-6 md:grid md:grid-cols-2 lg:grid-cols-3">
           {expeditions.map((expedition) => (
             <article id={expedition.id} key={expedition.name}>
-              <div className="relative aspect-[3/4] overflow-hidden rounded-md bg-[#F5F5F5]">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-md bg-[#FFF8E6]">
                 <Image
                   alt={expedition.imageAlt}
                   className="object-cover"
@@ -52,7 +93,7 @@ export default function Expedition() {
                 />
               </div>
               <p className="mt-4 text-xs text-[#666666]">{expedition.region}</p>
-              <h3 className="mt-1 text-xl font-semibold text-[#1A1A1A]">
+              <h3 className="mt-1 text-xl font-semibold text-[#1C1C1C]">
                 {expedition.name}
               </h3>
             </article>

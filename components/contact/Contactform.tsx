@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
 
 const fieldClassName =
-  "mt-2 w-full rounded-md border border-[#E5E5E5] bg-white px-4 py-3 text-sm text-[#1A1A1A] placeholder:text-[#666666]";
+  "mt-2 w-full rounded-md border border-[#E5E5E5] bg-[#FFF8E6] px-4 py-3 text-sm text-[#1C1C1C] placeholder:text-[#666666]";
 
 export default function ContactForm() {
   const [status, setStatus] = useState("");
@@ -19,7 +19,7 @@ export default function ContactForm() {
   return (
     <form className="mt-8" id="contact-form" onSubmit={handleSubmit}>
       <div className="grid gap-5 sm:grid-cols-2">
-        <label className="text-sm font-medium text-[#1A1A1A]">
+        <label className="text-sm font-medium text-[#1C1C1C]">
           Name <span aria-hidden="true">*</span>
           <input
             autoComplete="name"
@@ -29,7 +29,7 @@ export default function ContactForm() {
             required
           />
         </label>
-        <label className="text-sm font-medium text-[#1A1A1A]">
+        <label className="text-sm font-medium text-[#1C1C1C]">
           Email <span aria-hidden="true">*</span>
           <input
             autoComplete="email"
@@ -40,7 +40,7 @@ export default function ContactForm() {
             type="email"
           />
         </label>
-        <label className="text-sm font-medium text-[#1A1A1A]">
+        <label className="text-sm font-medium text-[#1C1C1C]">
           Company <span className="font-normal text-[#666666]">(optional)</span>
           <input
             autoComplete="organization"
@@ -49,7 +49,7 @@ export default function ContactForm() {
             placeholder="Your company"
           />
         </label>
-        <label className="text-sm font-medium text-[#1A1A1A]">
+        <label className="text-sm font-medium text-[#1C1C1C]">
           Subject
           <select className={fieldClassName} defaultValue="" name="subject">
             <option disabled value="">
@@ -62,7 +62,7 @@ export default function ContactForm() {
         </label>
       </div>
 
-      <label className="mt-5 block text-sm font-medium text-[#1A1A1A]">
+      <label className="mt-5 block text-sm font-medium text-[#1C1C1C]">
         Message <span aria-hidden="true">*</span>
         <textarea
           className={`${fieldClassName} min-h-28 resize-y`}
@@ -74,7 +74,7 @@ export default function ContactForm() {
       </label>
 
       <button
-        className="mt-5 inline-flex w-full items-center justify-center gap-3 rounded-md bg-[#1A1A1A] px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#333333]"
+        className="mt-5 inline-flex w-full items-center justify-center gap-3 rounded-md bg-[#1C1C1C] px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#333333]"
         type="submit"
       >
         Send message

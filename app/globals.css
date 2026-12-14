@@ -1,18 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --primary: #FFC107;
+  --primary: #F5B700;
+  --accent: #1C1C1C;
+  --background: #FFF8E6;
+  --surface: #FFF8E6;
+  --foreground: #1C1C1C;
+  --muted: #666666;
+  --border: #E5E5E5;
   --color-primary: var(--primary);
-  --color-accent: #1A1A1A;
   --color-accent: var(--accent);
-  --color-background: #FFFFFF;
-  --color-surface: #F5F5F5;
-  --color-text: #1A1A1A;
-  --color-muted: #666666;
-  --color-border: #E5E5E5;
-  --color-white: #FFFFFF;
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-text: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-white: #FFF8E6;
 }
-
 
 @theme inline {
   --color-background: var(--background);
@@ -21,13 +25,7 @@
   --color-accent: var(--accent);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: white;
-    --foreground: #ededed;
-  }
+  --font-oswald: var(--font-oswald);
 }
 
 body {
@@ -36,13 +34,22 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+.scrollbar-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
+
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-geist-mono);
+  font-family: var(--font-oswald);
 }
 
 .about-page h1,

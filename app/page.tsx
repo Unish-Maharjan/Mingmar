@@ -1,4 +1,5 @@
 
+import Founder from "@/components/about/Founder";
 import About from "@/components/home/About";
 import Expedition from "@/components/home/Expedition";
 import Featured from "@/components/home/Featured";
@@ -12,8 +13,9 @@ export default function Home() {
   return (
     <main>
       <Hero />
-      <TripSearchBar />
+      {/* <TripSearchBar /> */}
       {/* <About /> */}
+      <Founder/>
       <TopDetination />
       <Featured />
       {/* <ImageDivider src={"/images/mountain.png"}/> */}

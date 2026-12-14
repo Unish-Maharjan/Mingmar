@@ -22,7 +22,7 @@ export default function ActivityIntro() {
   return (
     <section
       aria-labelledby="activity-intro-heading"
-      className="bg-white py-16 sm:py-20 lg:py-24"
+      className="bg-[#FFF8E6] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto grid max-w-[1460px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-16">
         <div className="grid aspect-[0.9/1] grid-cols-[0.78fr_1.12fr] grid-rows-2 gap-3 sm:aspect-[1.15/1] sm:gap-4">
@@ -44,7 +44,7 @@ export default function ActivityIntro() {
 
         <div>
           <h2
-            className="text-3xl font-bold leading-tight text-[#1A1A1A] sm:text-4xl"
+            className="text-3xl font-bold leading-tight text-[#1C1C1C] sm:text-4xl"
             id="activity-intro-heading"
           >
             Beyond the Trails, Into the Action

@@ -59,16 +59,16 @@ export default function Testimonials() {
   const swiperRef = useRef<SwiperInstance | null>(null);
 
   return (
-    <section className="bg-[#F5F5F5] py-20 sm:py-24">
+    <section className="bg-[#FFF8E6] py-20 sm:py-24">
       <div className="mx-auto max-w-[1460px]  px-5 sm:px-8 lg:px-16">
         <div className="mb-8 flex items-center justify-between gap-4">
-          <h2 className="text-2xl font-semibold text-[#1A1A1A]">
+          <h2 className="text-3xl font-bold text-[#1C1C1C] sm:text-4xl">
             Testimonials
           </h2>
           <div className="flex gap-2">
             <button
               aria-label="Previous testimonial"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E5E5E5] bg-white text-[#1A1A1A] hover:bg-[#F5F5F5]"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#E5E5E5] bg-white text-[#1C1C1C] transition-colors hover:border-primary hover:bg-primary"
               onClick={() => swiperRef.current?.slidePrev()}
               type="button"
             >
@@ -76,7 +76,7 @@ export default function Testimonials() {
             </button>
             <button
               aria-label="Next testimonial"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E5E5E5] bg-white text-[#1A1A1A] hover:bg-[#F5F5F5]"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#E5E5E5] bg-white text-[#1C1C1C] transition-colors hover:border-primary hover:bg-primary"
               onClick={() => swiperRef.current?.slideNext()}
               type="button"
             >
@@ -101,44 +101,52 @@ export default function Testimonials() {
           spaceBetween={24}
         >
           {testimonials.map((testimonial) => (
-            <SwiperSlide key={testimonial.id}>
-              <article className="relative mt-10 flex h-full min-h-[360px] flex-col items-center rounded-md bg-white px-6 pb-6 pt-14 text-center">
-                <div className="absolute -top-10 left-1/2 h-20 w-20 -translate-x-1/2 overflow-hidden rounded-full border-4 border-[#F5F5F5]">
-                  <Image
-                    alt=""
-                    className="h-full w-full object-cover"
-                    height={80}
-                    src={testimonial.image}
-                    width={80}
-                  />
+            <SwiperSlide className="h-auto" key={testimonial.id}>
+              <article className="flex h-full min-h-[320px] flex-col justify-between border border-[#E5E5E5] bg-white p-7 sm:p-8">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <div
+                      aria-label={`${testimonial.rating} out of 5 stars`}
+                      className="flex gap-1 text-primary"
+                      role="img"
+                    >
+                      {Array.from({ length: testimonial.rating }, (_, index) => (
+                        <Star
+                          aria-hidden="true"
+                          fill="currentColor"
+                          key={index}
+                          size={15}
+                        />
+                      ))}
+                    </div>
+                    <span className="text-xs text-[#666666]">
+                      {testimonial.date}
+                    </span>
+                  </div>
+
+                  <blockquote className="mt-5 text-sm leading-7 text-[#1C1C1C] sm:text-base">
+                    &ldquo;{testimonial.text}&rdquo;
+                  </blockquote>
                 </div>
-                <div
-                  aria-label={`${testimonial.rating} out of 5 stars`}
-                  className="mb-4 flex gap-1 text-primary"
-                  role="img"
-                >
-                  {Array.from({ length: testimonial.rating }, (_, index) => (
-                    <Star
-                      aria-hidden="true"
-                      fill="currentColor"
-                      key={index}
-                      size={16}
+
+                <div className="mt-6 flex items-center gap-3.5 border-t border-[#E5E5E5] pt-5">
+                  <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-[#E5E5E5]">
+                    <Image
+                      alt=""
+                      className="h-full w-full object-cover"
+                      height={44}
+                      src={testimonial.image}
+                      width={44}
                     />
-                  ))}
-                </div>
-                <blockquote className="text-sm leading-6 text-[#666666]">
-                  {testimonial.text}
-                </blockquote>
-                <div className="mt-auto pt-6">
-                  <h3 className="text-lg font-semibold text-[#1A1A1A]">
-                    {testimonial.name}
-                  </h3>
-                  <p className="mt-1 text-sm text-[#666666]">
-                    {testimonial.location} · {testimonial.trip}
-                  </p>
-                  <p className="mt-2 text-xs text-[#666666]">
-                    {testimonial.date}
-                  </p>
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="truncate text-sm font-semibold text-[#1C1C1C]">
+                      {testimonial.name}
+                    </h3>
+                    <p className="truncate text-xs text-[#666666]">
+                      {testimonial.location} · {testimonial.trip}
+                    </p>
+                  </div>
                 </div>
               </article>
             </SwiperSlide>

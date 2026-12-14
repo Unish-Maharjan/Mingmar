@@ -50,7 +50,7 @@ export default function ImageDivider({
     <div
       ref={containerRef}
       aria-hidden="true"
-      className={`relative w-full h-[280px] sm:h-[320px] md:h-[420px] lg:h-[500px] overflow-hidden bg-white select-none pointer-events-none ${className}`}
+      className={`relative w-full h-[280px] sm:h-[320px] md:h-[420px] lg:h-[500px] overflow-hidden bg-[#FFF8E6] select-none pointer-events-none ${className}`}
     >
       {/* Mountain & Cloud Divider Image focused on the mountain peaks and cloud bed */}
       <div className="relative w-full h-full [mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_84%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_84%,transparent_100%)]">

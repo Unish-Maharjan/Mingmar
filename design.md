@@ -40,40 +40,40 @@ Premium in presentation. Simple in usability. Adventurous in personality.
 
 # 2. Color System
 
-The Deutsch Mingmar brand uses a minimal, high-contrast color palette built around Golden Hour yellow, Deep Charcoal and neutral surfaces.
+The Deutsch Mingmar brand uses a minimal, high-contrast color palette built around Golden Yellow, Charcoal Black and neutral surfaces.
 
 ## Official Brand Colors
 
 | Token | Hex | Usage |
 |---|---|---|
-| Golden Hour | #FFC107 | Primary accent, highlights, CTAs |
-| Deep Charcoal | #1A1A1A | Primary text, dark backgrounds |
-| Pure White | #FFFFFF | Main backgrounds, cards |
-| Soft Grey | #F5F5F5 | Secondary backgrounds, sections |
+| Golden Yellow | #F5B700 | Primary accent, highlights, CTAs |
+| Charcoal Black | #1C1C1C | Primary text, dark backgrounds |
+| Cream White | #FFF8E6 | Main backgrounds, cards |
+| Cream White | #FFF8E6 | Secondary backgrounds, sections |
 | Muted Grey | #666666 | Descriptions, secondary text |
 | Border Grey | #E5E5E5 | Borders, dividers, separators |
 
 ## Color Usage Rules
 
-### Golden Hour — #FFC107
+### Golden Yellow — #F5B700
 - Use for primary CTA backgrounds.
 - Highlight important information.
 - Use for selected navigation states.
 - Apply to small decorative accents.
 - Avoid using it as a large background across every section.
 
-### Deep Charcoal — #1A1A1A
+### Charcoal Black — #1C1C1C
 - Primary heading and body text.
 - Navigation text.
 - Dark footer backgrounds.
 - Important interface elements.
 
-### Pure White — #FFFFFF
+### Cream White — #FFF8E6
 - Main page background.
 - Cards and content surfaces.
 - Forms and informational sections.
 
-### Soft Grey — #F5F5F5
+### Cream White — #FFF8E6
 - Alternate section backgrounds.
 - Secondary content areas.
 - Subtle visual separation.

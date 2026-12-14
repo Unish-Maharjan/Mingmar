@@ -1,0 +1,18 @@
+export const mustangItinerary = [
+  { day: 1, title: "Arrive in Kathmandu", detail: "Meet the team and settle into the capital before the trek." },
+  { day: 2, title: "Drive to Pokhara", detail: "Travel west by road, following river valleys toward Pokhara." },
+  { day: 3, title: "Fly to Jomsom and trek to Kagbeni", detail: "Take a mountain flight, then walk along the Kali Gandaki to Kagbeni." },
+  { day: 4, title: "Trek from Kagbeni to Tsaile", detail: "Pass through Tangbe and continue across the stark Mustang landscape." },
+  { day: 5, title: "Trek to Syangboche via Rachung Cave", detail: "Cross high passes and visit the dramatic Rachung Cave along the way." },
+  { day: 6, title: "Trek from Syangboche to Dhakmar", detail: "Walk past Ghiling and cross Nyi La before reaching Dhakmar." },
+  { day: 7, title: "Trek to Lo Manthang via Ghar Gompa", detail: "Visit Ghar Gompa before arriving at the walled town of Lo Manthang." },
+  { day: 8, title: "Explore Chhosar and its caves", detail: "Spend the day exploring nearby villages, monasteries, and cave sites." },
+  { day: 9, title: "Trek from Lo Manthang to Yara", detail: "Cross Dhi La and descend through a landscape of canyons and villages." },
+  { day: 10, title: "Visit Luri Cave Monastery", detail: "Hike from Yara to the cliffside monastery and return to the village." },
+  { day: 11, title: "Trek from Yara to Tangge", detail: "Follow a remote trail over ridges and open plateaus to Tangge." },
+  { day: 12, title: "Trek from Tangge to Chhusang", detail: "A longer day of climbs and descents leads back toward the Kali Gandaki." },
+  { day: 13, title: "Trek from Chhusang to Jomsom", detail: "Retrace the valley route through Kagbeni and continue to Jomsom." },
+  { day: 14, title: "Fly from Jomsom to Pokhara", detail: "Return to Pokhara by air and enjoy a relaxed evening by the lake." },
+  { day: 15, title: "Return to Kathmandu", detail: "Travel back to Kathmandu and enjoy a final evening in the city." },
+  { day: 16, title: "Depart from Kathmandu", detail: "Transfer to the airport for your onward flight." },
+];

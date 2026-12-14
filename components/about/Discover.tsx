@@ -26,7 +26,7 @@ const journeys = [
 
 export default function Discover() {
   return (
-    <div className="bg-white text-black">
+    <div className="bg-[#FFF8E6] text-black">
      
 
       <section
@@ -63,8 +63,8 @@ export default function Discover() {
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#1A1A1A]/70 
-                via-[#1A1A1A]/5 to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-[#1C1C1C]/70 
+                via-[#1C1C1C]/5 to-transparent"
               />
               <div className="absolute inset-x-0 bottom-0 p-4 text-left">
                 <p className="text-xs text-white/75">{journey.region}</p>

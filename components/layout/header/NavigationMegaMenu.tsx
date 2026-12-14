@@ -36,6 +36,8 @@ interface NavigationMegaMenuBaseProps {
   id: string;
   label: string;
   href: string;
+  panelPosition?: "center" | "right";
+  panelClassName?: string;
 }
 
 type NavigationMegaMenuProps = NavigationMegaMenuBaseProps &
@@ -48,6 +50,8 @@ export default function NavigationMegaMenu({
   id,
   label,
   href,
+  panelPosition = "center",
+  panelClassName,
   data,
   content,
 }: NavigationMegaMenuProps) {
@@ -121,6 +125,7 @@ export default function NavigationMegaMenu({
   return (
     <>
       <li
+        className={panelPosition === "right" ? "relative" : undefined}
         onBlur={(event) => {
           const nextTarget = event.relatedTarget;
           if (
@@ -136,7 +141,7 @@ export default function NavigationMegaMenu({
         <Link
           aria-controls={`${id}-mega-menu`}
           aria-expanded={isOpen}
-          className={`relative flex cursor-pointer items-center gap-1 py-2 text-sm text-white transition-colors hover:text-primary after:absolute after:bottom-0 after:left-1/2 after:h-1 after:w-5 after:-translate-x-1/2 after:origin-center after:rounded-full after:bg-primary after:transition-[transform,opacity] after:duration-200 ${
+          className={`relative flex cursor-pointer items-center gap-1 py-2 text-sm text-white transition-colors hover:text-primary group-data-[scrolled=true]:text-[#1C1C1C] group-data-[scrolled=true]:hover:text-primary after:absolute after:bottom-0 after:left-1/2 after:h-1 after:w-5 after:-translate-x-1/2 after:origin-center after:rounded-full after:bg-primary after:transition-[transform,opacity] after:duration-200 ${
             isOpen || isActiveRoute
               ? "font-semibold after:scale-x-100 after:opacity-100"
               : "after:scale-x-0 after:opacity-0 hover:after:scale-x-100 hover:after:opacity-100"
@@ -165,7 +170,14 @@ export default function NavigationMegaMenu({
 
         {isOpen && (
           <div
-            className="fixed left-1/2 top-[88px] z-40 w-[calc(100vw-2.5rem)] max-w-7xl -translate-x-1/2 rounded-2xl border border-[#E5E5E5] bg-white p-4 shadow-md sm:p-6"
+            className={`z-40 rounded-2xl border border-[#E5E5E5] bg-[#FFF8E6] shadow-md ${
+              panelPosition === "right"
+                ? "absolute right-0 top-full mt-2"
+                : "fixed left-1/2 top-[88px] -translate-x-1/2"
+            } ${
+              panelClassName ??
+              "min-h-[420px] w-[calc(100vw-2rem)] max-w-[1680px] p-6 sm:p-8 lg:p-10"
+            }`}
             id={`${id}-mega-menu`}
             onClick={(event) => {
               if (
@@ -182,7 +194,7 @@ export default function NavigationMegaMenu({
               <>
                 <div className="grid gap-6 lg:grid-cols-[1fr_1.05fr]">
                   <div>
-                    <h2 className="mb-4 text-xl font-semibold text-[#1A1A1A]">
+                    <h2 className="mb-4 text-xl font-semibold text-[#1C1C1C]">
                       {data.heading}
                     </h2>
                     <div className="grid gap-4 sm:grid-cols-2">
@@ -195,7 +207,7 @@ export default function NavigationMegaMenu({
                             {column.links.map((link) => (
                               <li key={link.href}>
                                 <Link
-                                  className="text-sm text-[#1A1A1A] transition-colors hover:text-primary"
+                                  className="text-sm text-[#1C1C1C] transition-colors hover:text-primary"
                                   href={link.href}
                                 >
                                   {link.label}
@@ -208,7 +220,7 @@ export default function NavigationMegaMenu({
                     </div>
                   </div>
 
-                  <article className="overflow-hidden rounded-xl bg-[#F5F5F5]">
+                  <article className="overflow-hidden rounded-xl bg-[#FFF8E6]">
                     <div className="relative aspect-[16/5]">
                       <Image
                         alt={data.featured.title}
@@ -218,12 +230,12 @@ export default function NavigationMegaMenu({
                         sizes="(max-width: 1023px) 100vw, 50vw"
                         src={data.featured.image}
                       />
-                      <p className="absolute left-4 top-4 rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#1A1A1A]">
+                      <p className="absolute left-4 top-4 rounded-full bg-[#FFF8E6] px-3 py-1 text-xs font-semibold text-[#1C1C1C]">
                         {data.featured.label}
                       </p>
                     </div>
                     <div className="p-4">
-                      <h3 className="text-lg font-semibold text-[#1A1A1A]">
+                      <h3 className="text-lg font-semibold text-[#1C1C1C]">
                         {data.featured.title}
                       </h3>
                       <p className="mt-2 text-sm leading-5 text-[#666666]">
@@ -233,7 +245,7 @@ export default function NavigationMegaMenu({
                         {featuredDetails.join(" · ")}
                       </p>
                       <Link
-                        className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#1A1A1A] hover:text-primary"
+                        className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#1C1C1C] hover:text-primary"
                         href={data.featured.href}
                       >
                         {data.featured.cta}
@@ -244,7 +256,7 @@ export default function NavigationMegaMenu({
                 </div>
                 <div className="mt-5 border-t border-[#E5E5E5] pt-4">
                   <Link
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#1A1A1A] hover:text-primary"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#1C1C1C] hover:text-primary"
                     href={data.footer.href}
                   >
                     {data.footer.label}
@@ -264,7 +276,7 @@ export default function NavigationMegaMenu({
         createPortal(
           <button
             aria-label={`Close ${label.toLowerCase()} menu`}
-            className="fixed inset-0 z-20 bg-[#1A1A1A]/20 backdrop-blur-sm"
+            className="fixed inset-0 z-20 bg-[#1C1C1C]/20 backdrop-blur-sm"
             onClick={() => setIsOpen(false)}
             tabIndex={-1}
             type="button"

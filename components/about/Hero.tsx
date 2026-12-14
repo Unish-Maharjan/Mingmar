@@ -1,32 +1,29 @@
-"use client";
-import React from 'react'
-import Image from 'next/image'
+import Image from "next/image";
 
-const Hero = () => {
+export default function Hero() {
   return (
-     <section className="relative flex h-[55vh] min-h-dvh max-h-[680px] items-center justify-center overflow-hidden px-5 text-center">
+    <section className="relative isolate flex min-h-dvh items-center overflow-hidden bg-[#1C1C1C] text-white">
         <Image
           alt=""
           className="object-cover object-center"
           fill
           preload
           sizes="100vw"
-          src="/images/hero-1.jpg"
+          src="/images/mingmar.jpg"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[#1A1A1A]/45"
+          className="absolute inset-0 bg-gradient-to-r from-[#1C1C1C]/75 via-[#1C1C1C]/40 to-[#1C1C1C]/10"
         />
-        <div className="relative">
-          <h1 className="font-mono text-4xl font-medium sm:text-6xl">
-            Explore the Himalaya
+        <div className="relative mx-auto w-full max-w-[1460px] translate-y-40 px-5 py-28 sm:px-8 lg:px-16">
+          <h1 className="max-w-4xl mx-auto text-center font-oswald text-5xl font-semibold leading-[0.98] sm:text-7xl lg:text-7xl">
+            <span className="block">My Mountains.</span>
+            <span className="block text-primary">My Journey.</span>
           </h1>
-          <p className="mt-3 text-sm text-white/85 sm:text-base">
-            Trekking and expeditions across Nepal
+          <p className="mt-6 text-lg text-center text-white/90 sm:text-xl">
+            A life shaped by the Himalayas.
           </p>
         </div>
-      </section>
-  )
+    </section>
+  );
 }
-
-export default Hero

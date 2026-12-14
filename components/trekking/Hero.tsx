@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function Hero() {
   return (
-    <section className="relative isolate flex min-h-[110dvh] items-center overflow-hidden bg-[#1A1A1A] text-white">
+    <section className="relative isolate flex min-h-[115dvh] items-center overflow-hidden bg-[#1C1C1C] text-white">
       <Image
         alt="Himalayan peaks glowing in the last light of sunset"
         className="object-cover object-center"
@@ -12,7 +12,7 @@ export default function Hero() {
         sizes="100vw"
         src="/images/trekking-hero.jpg"
       />
-      <div aria-hidden="true" className="absolute inset-0 bg-[#1A1A1A]/35" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[#1C1C1C]/35" />
 
       <svg
         aria-hidden="true"
@@ -20,21 +20,31 @@ export default function Hero() {
         preserveAspectRatio="none"
         viewBox="0 0 1440 120"
       >
+        {/* Back range (faded) */}
         <path
-          d="M0 76 C42 72 76 83 115 85 C153 87 166 75 206 81 C247 87 266 94 306 88 C347 82 369 73 410 80 C455 88 475 91 515 69 C548 50 563 31 592 37 C622 43 640 65 674 69 C708 73 729 55 757 55 C789 55 812 77 844 82 C881 87 898 70 934 70 C969 70 987 91 1024 96 C1059 101 1082 83 1116 86 C1152 89 1174 103 1210 93 C1244 84 1266 73 1300 80 C1342 88 1386 76 1440 74 L1440 120 L0 120 Z"
-          fill="white"
+          d="M0 60 L70 40 L130 58 L200 30 L270 56 L330 36 L400 62 L450 46 L520 70 L720 60 L800 40 L860 62 L900 42 L960 66 L1080 58 L1140 44 L1210 70 L1290 46 L1360 64 L1440 42 L1440 120 L0 120 Z"
+          fill="#FFF8E6"
+          opacity="0.5"
+        />
+
+        {/* Front range */}
+        <path
+          d="M0 92 L60 78 L95 84 L170 44 L205 62 L240 54 L330 88 L390 70 L450 90 L540 38 L575 52 L610 30 L650 6 L690 34 L720 28 L790 76 L850 58 L900 82 L980 40 L1010 55 L1050 36 L1140 90 L1200 66 L1250 80 L1320 52 L1380 70 L1440 60 L1440 120 L0 120 Z"
+          fill="#FFF8E6"
         />
       </svg>
 
-      <div className="relative flex flex-col items-center translate-y-40 mx-auto w-full max-w-[1460px] px-5 py-20
-       sm:px-8 lg:px-16">
+      <div
+        className="relative flex flex-col items-center translate-y-40 mx-auto w-full max-w-[1460px] px-5 py-20
+       sm:px-8 lg:px-16"
+      >
         <h1 className="max-w-2xl text-4xl font-bold leading-tight text-center sm:text-5xl lg:text-6xl">
           <span className="block">Explore the</span>
           <span className="block">Himalaya</span>
         </h1>
         <Link
           className="mt-8 inline-flex bg-primary rounded-full px-6 py-3 text-sm font-semibold 
-          text-[#1A1A1A] transition-colors hover:bg-white"
+          text-[#1C1C1C] transition-colors hover:bg-[#FFF8E6]"
           href="/contact"
         >
           Plan your trip

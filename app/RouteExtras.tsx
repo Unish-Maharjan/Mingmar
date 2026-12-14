@@ -11,7 +11,7 @@ export default function RouteExtras() {
 
   return (
     <>
-      <Finalcta />
+      {/* <Finalcta /> */}
       <Footer />
     </>
   );

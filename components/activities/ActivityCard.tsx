@@ -18,10 +18,10 @@ export default function ActivityCard({
 }: ActivityItem) {
   return (
     <article
-      className="flex scroll-mt-24 flex-col rounded-3xl border border-[#E5E5E5] bg-white p-3 shadow-md sm:p-4"
+      className="flex scroll-mt-24 flex-col rounded-3xl border border-[#E5E5E5] bg-[#FFF8E6] p-3 shadow-md sm:p-4"
       id={id}
     >
-      <div className="relative aspect-[1.18/1] overflow-hidden rounded-2xl bg-[#F5F5F5]">
+      <div className="relative aspect-[1.18/1] overflow-hidden rounded-2xl bg-[#FFF8E6]">
         <Image
           alt={imageAlt}
           className="object-cover"
@@ -31,15 +31,15 @@ export default function ActivityCard({
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#1A1A1A]/90 via-[#1A1A1A]/15 to-transparent"
+          className="absolute inset-0 bg-gradient-to-t from-[#1C1C1C]/90 via-[#1C1C1C]/15 to-transparent"
         />
 
         <div className="absolute right-3 top-3 flex items-center gap-2">
-          <span className="rounded-full bg-[#1A1A1A]/75 px-3 py-1.5 text-xs font-medium text-white">
+          <span className="rounded-full bg-[#1C1C1C]/75 px-3 py-1.5 text-xs font-medium text-white">
             {categoryLabel}
           </span>
           {badge && (
-            <span className="rounded-full bg-white px-3 py-1.5 text-xs font-medium text-[#1A1A1A]">
+            <span className="rounded-full bg-[#FFF8E6] px-3 py-1.5 text-xs font-medium text-[#1C1C1C]">
               {badge}
             </span>
           )}
@@ -56,7 +56,7 @@ export default function ActivityCard({
             </p>
           </div>
           <Link
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-4 py-2.5 text-xs font-semibold text-[#1A1A1A] hover:bg-[#F5F5F5] sm:px-5 sm:text-sm"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#FFF8E6] px-4 py-2.5 text-xs font-semibold text-[#1C1C1C] hover:bg-[#FFF8E6] sm:px-5 sm:text-sm"
             href="/contact"
           >
             Inquire
@@ -76,7 +76,7 @@ export default function ActivityCard({
             />
             <div>
               <dt className="text-xs text-[#666666]">Duration</dt>
-              <dd className="text-xs font-semibold text-[#1A1A1A] sm:text-sm">
+              <dd className="text-xs font-semibold text-[#1C1C1C] sm:text-sm">
                 {duration}
               </dd>
             </div>
@@ -91,14 +91,14 @@ export default function ActivityCard({
             />
             <div>
               <dt className="text-xs text-[#666666]">Best Season</dt>
-              <dd className="text-xs font-semibold text-[#1A1A1A] sm:text-sm">
+              <dd className="text-xs font-semibold text-[#1C1C1C] sm:text-sm">
                 {season}
               </dd>
             </div>
           </div>
         </dl>
 
-        <p className="rounded-xl bg-[#F5F5F5] px-3 py-2 text-xs font-medium text-[#1A1A1A]">
+        <p className="rounded-xl bg-[#FFF8E6] px-3 py-2 text-xs font-medium text-[#1C1C1C]">
           {highlight}
         </p>
       </div>

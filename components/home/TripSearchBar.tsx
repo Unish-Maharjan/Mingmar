@@ -69,19 +69,19 @@ export default function TripSearchBar() {
     <div className="relative z-20 -mt-7 px-5 sm:-mt-8 sm:px-8">
       <div className="relative mx-auto max-w-md sm:max-w-lg">
         <form
-          className="flex items-center gap-3 rounded-full border border-[#E5E5E5] bg-white px-6 py-4 shadow-lg"
+          className="flex items-center gap-3 rounded-full border border-[#E5E5E5] bg-[#FFF8E6] px-6 py-4 shadow-lg"
           onSubmit={handleSubmit}
           role="search"
         >
           <Search
             aria-hidden="true"
-            className="shrink-0 text-[#1A1A1A]"
+            className="shrink-0 text-[#1C1C1C]"
             size={18}
             strokeWidth={2}
           />
           <input
             aria-label="Find your perfect trips with us"
-            className="w-full bg-transparent text-sm text-[#1A1A1A] placeholder:text-[#666666] focus:outline-none sm:text-base"
+            className="w-full bg-transparent text-sm text-[#1C1C1C] placeholder:text-[#666666] focus:outline-none sm:text-base"
             onBlur={() => setTimeout(() => setOpen(false), 150)}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -95,18 +95,18 @@ export default function TripSearchBar() {
         </form>
 
         {open && trimmed.length > 0 && (
-          <div className="absolute inset-x-0 top-full mt-2 overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white shadow-lg">
+          <div className="absolute inset-x-0 top-full mt-2 overflow-hidden rounded-2xl border border-[#E5E5E5] bg-[#FFF8E6] shadow-lg">
             {matches.length > 0 ? (
               <ul>
                 {matches.map((trip) => (
                   <li key={trip.href}>
                     <Link
-                      className="flex items-center justify-between gap-3 px-5 py-3 text-sm hover:bg-[#F5F5F5]"
+                      className="flex items-center justify-between gap-3 px-5 py-3 text-sm hover:bg-[#FFF8E6]"
                       href={trip.href}
                       onClick={() => setOpen(false)}
                     >
                       <div className="min-w-0">
-                        <p className="truncate font-medium text-[#1A1A1A]">
+                        <p className="truncate font-medium text-[#1C1C1C]">
                           {trip.title}
                         </p>
                         <p className="flex items-center gap-1 text-xs text-[#666666]">
@@ -114,7 +114,7 @@ export default function TripSearchBar() {
                           {trip.location}
                         </p>
                       </div>
-                      <span className="shrink-0 rounded-full bg-[#F5F5F5] px-2.5 py-1 text-xs text-[#666666]">
+                      <span className="shrink-0 rounded-full bg-[#FFF8E6] px-2.5 py-1 text-xs text-[#666666]">
                         {trip.category}
                       </span>
                     </Link>

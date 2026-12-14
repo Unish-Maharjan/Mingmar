@@ -1,6 +1,12 @@
+"use client";
+
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { Pagination } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
+import "swiper/css/pagination";
+import Button from "@/components/ui/Button";
 
 const destinations = [
   {
@@ -46,22 +52,59 @@ export default function Featured() {
     <section className="bg-[#f5f5f5] py-20 sm:py-24">
       <div className="mx-auto max-w-[1460px]  px-5 sm:px-8 lg:px-16">
         <div className="mb-8 flex items-center justify-between">
-          <h2 className="text-2xl font-semibold text-[#1A1A1A]">
+          <h2 className="text-3xl font-bold text-[#1C1C1C] sm:text-4xl">
             Featured Destinations
           </h2>
-          <Link
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#1A1A1A] hover:text-primary"
+          <Button
+            className="shrink-0 gap-2 px-4 py-2 text-xs sm:px-8 sm:py-3.5 sm:text-base"
             href="/trekking"
           >
             See more
             <ArrowRight aria-hidden="true" size={16} />
-          </Link>
+          </Button>
         </div>
 
-        <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="sm:hidden">
+          <Swiper
+            className="!pb-12 [&_.swiper-pagination]:!bottom-0"
+            modules={[Pagination]}
+            pagination={{ clickable: true }}
+            slidesPerView={1}
+            spaceBetween={16}
+            style={
+              {
+                "--swiper-pagination-color": "var(--primary)",
+              } as React.CSSProperties
+            }
+          >
+            {destinations.map((destination) => (
+              <SwiperSlide key={destination.name}>
+                <article>
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-[#FFF8E6]">
+                    <Image
+                      alt={destination.imageAlt}
+                      className="object-cover"
+                      fill
+                      sizes="100vw"
+                      src={destination.image}
+                    />
+                  </div>
+                  <p className="mt-3 text-xs text-[#666666]">
+                    {destination.region}
+                  </p>
+                  <h3 className="mt-1 text-base font-semibold text-[#1C1C1C]">
+                    {destination.name}
+                  </h3>
+                </article>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </div>
+
+        <div className="hidden grid-cols-1 gap-x-6 gap-y-10 sm:grid sm:grid-cols-2 lg:grid-cols-3">
           {destinations.map((destination) => (
             <article key={destination.name}>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-[#F5F5F5]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-[#FFF8E6]">
                 <Image
                   alt={destination.imageAlt}
                   className="object-cover"
@@ -73,7 +116,7 @@ export default function Featured() {
               <p className="mt-3 text-xs text-[#666666]">
                 {destination.region}
               </p>
-              <h3 className="mt-1 text-base font-semibold text-[#1A1A1A]">
+              <h3 className="mt-1 text-base font-semibold text-[#1C1C1C]">
                 {destination.name}
               </h3>
             </article>
