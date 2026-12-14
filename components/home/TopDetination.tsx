@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -60,7 +61,7 @@ export default function TopDetination() {
             href="/trekking"
           >
             See more
-            <ArrowRight aria-hidden="true" size={16} />
+           
           </Button>
         </div>
 
@@ -79,23 +80,25 @@ export default function TopDetination() {
           >
             {destinations.map((destination) => (
               <SwiperSlide key={destination.name}>
-                <article>
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-[#FFF8E6]">
-                    <Image
-                      alt={destination.imageAlt}
-                      className="object-cover"
-                      fill
-                      sizes="100vw"
-                      src={destination.image}
-                    />
-                  </div>
-                  <p className="mt-3 text-xs text-[#666666]">
-                    {destination.region}
-                  </p>
-                  <h3 className="mt-1 text-base font-semibold text-[#1C1C1C]">
-                    {destination.name}
-                  </h3>
-                </article>
+                <Link className="group block" href="/trekking">
+                  <article>
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-[#FFF8E6]">
+                      <Image
+                        alt={destination.imageAlt}
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        fill
+                        sizes="100vw"
+                        src={destination.image}
+                      />
+                    </div>
+                    <p className="mt-3 text-xs text-[#666666]">
+                      {destination.region}
+                    </p>
+                    <h3 className="mt-1 text-base font-semibold text-[#1C1C1C] group-hover:text-primary">
+                      {destination.name}
+                    </h3>
+                  </article>
+                </Link>
               </SwiperSlide>
             ))}
           </Swiper>
@@ -103,23 +106,25 @@ export default function TopDetination() {
 
         <div className="hidden grid-cols-1 gap-x-6 gap-y-10 sm:grid sm:grid-cols-2 lg:grid-cols-3">
           {destinations.map((destination) => (
-            <article key={destination.name}>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-[#FFF8E6]">
-                <Image
-                  alt={destination.imageAlt}
-                  className="object-cover"
-                  fill
-                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                  src={destination.image}
-                />
-              </div>
-              <p className="mt-3 text-xs text-[#666666]">
-                {destination.region}
-              </p>
-              <h3 className="mt-1 text-base font-semibold text-[#1C1C1C]">
-                {destination.name}
-              </h3>
-            </article>
+            <Link className="group block" href="/trekking" key={destination.name}>
+              <article>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-[#FFF8E6]">
+                  <Image
+                    alt={destination.imageAlt}
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    fill
+                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                    src={destination.image}
+                  />
+                </div>
+                <p className="mt-3 text-xs text-[#666666]">
+                  {destination.region}
+                </p>
+                <h3 className="mt-1 text-base font-semibold text-[#1C1C1C] group-hover:text-primary">
+                  {destination.name}
+                </h3>
+              </article>
+            </Link>
           ))}
         </div>
       </div>

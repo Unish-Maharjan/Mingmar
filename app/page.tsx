@@ -1,4 +1,5 @@
 
+import Blog from "@/components/about/Blog";
 import Founder from "@/components/about/Founder";
 import About from "@/components/home/About";
 import Expedition from "@/components/home/Expedition";
@@ -21,6 +22,7 @@ export default function Home() {
       {/* <ImageDivider src={"/images/mountain.png"}/> */}
       <Expedition />
       <Testimonials />
+      <Blog/>
     </main>
   );
 }

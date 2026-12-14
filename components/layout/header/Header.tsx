@@ -10,16 +10,16 @@ export default function Header() {
     <HeaderShell>
       <Link
         aria-label="Deutsch Mingmar home"
-        className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full"
+        className="flex shrink-0 items-center"
         href="/"
       >
         <Image
           alt=""
-          className="h-full w-full scale-[1.65] object-contain"
-          height={112}
+          className="h-8 w-auto sm:h-8"
+          height={100}
           priority
-          src="/logo/header.png"
-          width={112}
+          src="/logo/header-trimmed-1.webp"
+          width={522}
         />
       </Link>
 

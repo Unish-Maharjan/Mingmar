@@ -120,7 +120,6 @@ export default function Hero() {
         <Swiper
           autoplay={{ delay: 5000, disableOnInteraction: false }}
           className="h-full w-full"
-          grabCursor
           loop
           modules={[Autoplay, Pagination]}
           onAutoplayTimeLeft={(_, __, progress) => {

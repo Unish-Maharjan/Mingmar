@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
@@ -60,21 +61,23 @@ export default function Expedition() {
           >
             {expeditions.map((expedition) => (
               <SwiperSlide key={expedition.name}>
-                <article id={expedition.id}>
-                  <div className="relative aspect-[3/4] overflow-hidden rounded-md bg-[#FFF8E6]">
-                    <Image
-                      alt={expedition.imageAlt}
-                      className="object-cover"
-                      fill
-                      sizes="100vw"
-                      src={expedition.image}
-                    />
-                  </div>
-                  <p className="mt-4 text-xs text-[#666666]">{expedition.region}</p>
-                  <h3 className="mt-1 text-xl font-semibold text-[#1C1C1C]">
-                    {expedition.name}
-                  </h3>
-                </article>
+                <Link className="group block" href="/expeditions">
+                  <article id={expedition.id}>
+                    <div className="relative aspect-[3/4] overflow-hidden rounded-md bg-[#FFF8E6]">
+                      <Image
+                        alt={expedition.imageAlt}
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        fill
+                        sizes="100vw"
+                        src={expedition.image}
+                      />
+                    </div>
+                    <p className="mt-4 text-xs text-[#666666]">{expedition.region}</p>
+                    <h3 className="mt-1 text-xl font-semibold text-[#1C1C1C] group-hover:text-primary">
+                      {expedition.name}
+                    </h3>
+                  </article>
+                </Link>
               </SwiperSlide>
             ))}
           </Swiper>
@@ -82,21 +85,23 @@ export default function Expedition() {
 
         <div className="hidden grid-cols-1 gap-6 md:grid md:grid-cols-2 lg:grid-cols-3">
           {expeditions.map((expedition) => (
-            <article id={expedition.id} key={expedition.name}>
-              <div className="relative aspect-[3/4] overflow-hidden rounded-md bg-[#FFF8E6]">
-                <Image
-                  alt={expedition.imageAlt}
-                  className="object-cover"
-                  fill
-                  sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                  src={expedition.image}
-                />
-              </div>
-              <p className="mt-4 text-xs text-[#666666]">{expedition.region}</p>
-              <h3 className="mt-1 text-xl font-semibold text-[#1C1C1C]">
-                {expedition.name}
-              </h3>
-            </article>
+            <Link className="group block" href="/expeditions" key={expedition.name}>
+              <article id={expedition.id}>
+                <div className="relative aspect-[3/4] overflow-hidden rounded-md bg-[#FFF8E6]">
+                  <Image
+                    alt={expedition.imageAlt}
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    fill
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                    src={expedition.image}
+                  />
+                </div>
+                <p className="mt-4 text-xs text-[#666666]">{expedition.region}</p>
+                <h3 className="mt-1 text-xl font-semibold text-[#1C1C1C] group-hover:text-primary">
+                  {expedition.name}
+                </h3>
+              </article>
+            </Link>
           ))}
         </div>
       </div>

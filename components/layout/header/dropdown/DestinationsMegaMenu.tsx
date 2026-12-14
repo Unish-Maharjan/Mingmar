@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, ChevronRight } from "lucide-react";
+import Button from "@/components/ui/Button";
 import NavigationMegaMenu from "../NavigationMegaMenu";
 import {
   nepalAdventures,
@@ -86,13 +87,14 @@ function DestinationsPanel() {
             </li>
           ))}
         </ul>
-        <Link
-          className="mt-4 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-3 text-xs font-semibold text-[#1C1C1C] hover:bg-[#F5B700]"
+        <Button
+          className="mt-4 px-4 py-3 text-xs"
           href={activeAdventure.href}
+          icon={false}
         >
           {activeAdventure.viewAllLabel}
           <ArrowRight aria-hidden="true" size={16} />
-        </Link>
+        </Button>
       </section>
     </div>
   );
