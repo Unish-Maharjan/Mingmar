@@ -20,7 +20,7 @@ const heroSlides = [
     region: "Manaslu Region",
     duration: "Approximately 14 days",
     location: "Manaslu, Nepal",
-    src: "/mingmar%20images/manaslu.jpeg",
+    src: "/images/about.png",
     alt: "A turquoise lake surrounded by the Manaslu mountains",
     href: "/trekking#manaslu-circuit",
   },
@@ -100,12 +100,6 @@ export default function Hero() {
           { scale: 1 },
           { scale: 1.08, duration: 7, ease: "none" },
         );
-      });
-
-      gsap.to(".counter-col", {
-        yPercent: -(100 / heroSlides.length) * activeIndex,
-        duration: 0.8,
-        ease: "power3.inOut",
       });
     },
     { dependencies: [activeIndex], scope: sectionRef },

@@ -11,61 +11,38 @@ export const usefulInfoItems = [
 
 export function UsefulInfoList() {
   return (
-    <ul className="scrollbar-hidden max-h-[calc(100dvh-7rem)] overflow-y-auto">
-      {usefulInfoItems.map((item) => (
-        <li
-          className="cursor-pointer border-b border-[#1C1C1C]/10 bg-[#FFF8E6] transition-colors last:border-b-0 hover:bg-primary"
-          key={item}
-        >
-          {item === "Nepal at a Glance" ? (
-            <Link
-              className="block px-4 py-3 text-sm text-[#1C1C1C] sm:text-base"
-              href="/nepal-at-a-glance"
-            >
-              {item}
-            </Link>
-          ) : item === "Nepal Visa Information" ? (
-            <Link
-              className="block px-4 py-3 text-sm text-[#1C1C1C] sm:text-base"
-              href="/nepal-visa-information"
-            >
-              {item}
-            </Link>
-          ) : item === "Nepal Visa Information" ? (
-            <Link
-              className="block px-4 py-3 text-sm text-[#1C1C1C] sm:text-base"
-              href="/nepal-visa-information"
-            >
-              {item}
-            </Link>
-          ) : item === "How to Book your Trekking" ? (
-            <Link
-              className="block px-4 py-3 text-sm text-[#1C1C1C] sm:text-base"
-              href="/how-to-book-your-trekking"
-            >
-              {item}
-            </Link>
-          ) : item === "Recommended Medical Kits" ? (
-            <Link
-              className="block px-4 py-3 text-sm text-[#1C1C1C] sm:text-base"
-              href="/recommended-medical-kits"
-            >
-              {item}
-            </Link>
-          ) : item === "Travel Insurance" ? (
-            <Link
-              className="block px-4 py-3 text-sm text-[#1C1C1C] sm:text-base"
-              href="/travel-insurance"
-            >
-              {item}
-            </Link>
-          ) : (
-            <span className="block px-4 py-3 text-sm text-[#1C1C1C] sm:text-base">
-              {item}
-            </span>
-          )}
-        </li>
-      ))}
+    <ul className="scrollbar-hidden max-h-[calc(100dvh-7rem)] space-y-0.5 overflow-y-auto p-2">
+      {usefulInfoItems.map((item) => {
+        const href =
+          item === "Nepal at a Glance"
+            ? "/nepal-at-a-glance"
+            : item === "Nepal Visa Information"
+              ? "/nepal-visa-information"
+              : item === "How to Book your Trekking"
+                ? "/how-to-book-your-trekking"
+                : item === "Recommended Medical Kits"
+                  ? "/recommended-medical-kits"
+                  : item === "Travel Insurance"
+                    ? "/travel-insurance"
+                    : null;
+
+        return (
+          <li key={item}>
+            {href ? (
+              <Link
+                className="block rounded-lg px-3.5 py-2.5 text-sm font-medium text-[#1C1C1C] transition-colors hover:bg-primary"
+                href={href}
+              >
+                {item}
+              </Link>
+            ) : (
+              <span className="block rounded-lg px-3.5 py-2.5 text-sm text-[#666666] transition-colors hover:bg-[#1C1C1C]/5 hover:text-[#1C1C1C]">
+                {item}
+              </span>
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -77,7 +54,7 @@ export default function UsefulInfoMegaMenu() {
       href="/contact"
       id="useful-info"
       label="Useful Info"
-      panelClassName="w-[min(24rem,calc(100vw-2rem))] overflow-hidden border-0 p-0"
+      panelClassName="w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-[#E5E5E5] bg-[#FFF8E6] p-0 shadow-lg"
       panelPosition="right"
     />
   );

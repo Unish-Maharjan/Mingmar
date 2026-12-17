@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Button from "@/components/ui/Button";
 import { useState, type FormEvent } from "react";
 import {
   BedDouble,
@@ -292,10 +293,9 @@ export default function CustomizeTrip() {
                 <button className="inline-flex items-center gap-2 px-1 py-2 text-sm font-medium text-[#1C1C1C] disabled:invisible" disabled={step === 0} onClick={() => setStep((current) => current - 1)} type="button">
                   <ChevronLeft aria-hidden="true" size={17} /> Back
                 </button>
-                <button className="inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-semibold text-[#1C1C1C]" type="submit">
+                <Button type="submit">
                   {step === steps.length - 1 ? "Review trip" : "Continue"}
-                  <ChevronRight aria-hidden="true" size={17} />
-                </button>
+                </Button>
               </div>
             </form>
           )}

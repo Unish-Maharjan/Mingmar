@@ -118,9 +118,9 @@ export default function TopDetination() {
                   />
                 </div>
                 <p className="mt-3 text-xs text-[#666666]">
-                  {destination.region}
+                  {/* {destination.region} */}
                 </p>
-                <h3 className="mt-1 text-base font-semibold text-[#1C1C1C] group-hover:text-primary">
+                <h3 className="mt-1 text-2xl font-semibold text-[#1C1C1C] group-hover:text-primary">
                   {destination.name}
                 </h3>
               </article>

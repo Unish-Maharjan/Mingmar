@@ -98,13 +98,27 @@ export default function NavigationMegaMenu({
       }
     }
 
+    function handleScrollBlock(event: WheelEvent | TouchEvent) {
+      if (
+        event.target instanceof Element &&
+        event.target.closest(`#${id}-mega-menu`)
+      ) {
+        return;
+      }
+      event.preventDefault();
+    }
+
     window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("wheel", handleScrollBlock, { passive: false });
+    window.addEventListener("touchmove", handleScrollBlock, { passive: false });
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("wheel", handleScrollBlock);
+      window.removeEventListener("touchmove", handleScrollBlock);
       document.body.style.overflow = bodyOverflow;
       document.documentElement.style.overflow = documentOverflow;
     };
-  }, [isOpen]);
+  }, [id, isOpen]);
 
   function openMenu() {
     if (closeTimer.current) {

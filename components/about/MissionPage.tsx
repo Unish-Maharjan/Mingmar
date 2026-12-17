@@ -81,28 +81,25 @@ export default function MissionPage({
   return (
     <div className="w-full bg-[#FFF8E6]" ref={sectionRef}>
      
-      <section
-        aria-label="Our missions"
-        className="bg-[#FFF8E6] px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-28"
-      >
-        <ol className="mx-auto flex max-w-[1300px] flex-col gap-20 lg:gap-28">
+      <section aria-label="Our missions" className="bg-primary">
+        <ol className="flex w-full flex-col">
           {missions.map((mission, i) => (
             <li
               key={mission.id}
-              className="grid items-center gap-10 md:grid-cols-2 lg:gap-20"
+              className="grid md:grid-cols-2"
             >
-              <div className={i % 2 === 1 ? "md:order-2" : undefined}>
-                <div className="mission-parallax group relative aspect-[4/3] w-full overflow-hidden bg-slate-200">
+              <div className={`w-full ${i % 2 === 1 ? "md:order-2" : ""}`}>
+                <div className="mission-parallax group relative h-[70vh] w-full  overflow-hidden bg-slate-200">
                   <Image
                     src={mission.image}
                     alt={mission.alt}
                     fill
-                    sizes="(min-width: 768px) 45vw, 92vw"
+                    sizes="(min-width: 768px) 50vw, 100vw"
                     className="mission-parallax-img scale-120 object-cover"
                   />
                 </div>
                 {mission.gallery.length > 0 && (
-                  <div className="mt-3 grid grid-cols-3 gap-3">
+                  <div className="mt-3 grid grid-cols-3 gap-3 px-4">
                     {mission.gallery.slice(0, 3).map((img) => (
                       <div key={img.src} className="relative aspect-square overflow-hidden bg-slate-200">
                         <Image
@@ -118,8 +115,12 @@ export default function MissionPage({
                 )}
               </div>
 
-              <div>
-                <h2 className="mt-4 font-mono text-3xl font-bold uppercase tracking-tight text-black sm:text-4xl">
+              <div
+                className={`flex w-full flex-col justify-center px-6 py-12 sm:px-10 md:h-[50vh] lg:px-16 ${
+                  i % 2 === 0 ? "text-right" : "text-left"
+                }`}
+              >
+                <h2 className="font-mono text-3xl font-bold uppercase tracking-tight sm:text-4xl">
                   {mission.title}
                 </h2>
                 {mission.html ? (

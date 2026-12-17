@@ -134,92 +134,74 @@ export default function TrekkingCard({
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-[1.15fr_0.85fr] items-stretch gap-3 sm:gap-4">
-        <div className="flex min-w-0 flex-col justify-between py-0.5">
-          <dl className="grid grid-cols-2 gap-2">
-            <div className="flex flex-col-reverse">
-              <dt className="text-xs text-[#666666]">Elevation</dt>
-              <dd className="whitespace-nowrap text-xs font-semibold text-[#1C1C1C] sm:text-sm">
-                {elevation}
-              </dd>
-            </div>
-            <div className="flex flex-col-reverse">
-              <dt className="text-xs text-[#666666]">Duration</dt>
-              <dd className="whitespace-nowrap text-xs font-semibold text-[#1C1C1C] sm:text-sm">
-                {duration}
-              </dd>
-            </div>
-          </dl>
-
-          <div
-            className={`mt-4 grid items-end gap-3 ${
-              rating === undefined ? "grid-cols-1" : "grid-cols-[1fr_auto]"
-            }`}
-          >
-            <div>
-              <div className="flex items-baseline justify-between gap-2">
-                <p className="text-xs text-[#666666]">Difficulty</p>
-                <p className="text-right text-xs font-semibold text-[#1C1C1C]">{difficulty} <span className="font-normal text-[#666666]">{difficultyScale}/5</span></p>
-              </div>
-              <div
-                aria-label={`${difficulty}, ${difficultyScale} out of 5 difficulty`}
-                aria-valuemax={5}
-                aria-valuemin={1}
-                aria-valuenow={difficultyScale}
-                className="mt-2 flex gap-1.5"
-                role="progressbar"
-              >
-                {Array.from({ length: 5 }, (_, index) => (
-                  <span
-                    aria-hidden="true"
-                    className={`h-2 flex-1 rounded-sm ${index < difficultyScale ? "bg-primary" : "border border-[#E5E5E5] bg-white"}`}
-                    key={index}
-                  />
-                ))}
-              </div>
-              <div aria-hidden="true" className="mt-1 flex justify-between text-[10px] text-[#666666]">
-                <span>Easy</span>
-                <span>Challenging</span>
-              </div>
-            </div>
-            {rating !== undefined && (
-              <div>
-                <p className="flex items-center gap-1 text-sm font-semibold text-[#1C1C1C]">
-                  {rating.toFixed(1)}
-                  <Star
-                    aria-hidden="true"
-                    className="fill-primary text-primary"
-                    size={15}
-                  />
-                </p>
-                <p className="text-xs text-[#666666]">Rating</p>
-              </div>
-            )}
+      <div className="mt-4 space-y-4">
+        <dl className="grid grid-cols-2 gap-3 border-b border-[#E5E5E5] pb-3">
+          <div className="flex flex-col-reverse">
+            <dt className="text-xs text-[#666666]">Elevation</dt>
+            <dd className="whitespace-nowrap text-sm font-semibold text-[#1C1C1C]">
+              {elevation}
+            </dd>
           </div>
-        </div>
+          <div className="flex flex-col-reverse">
+            <dt className="text-xs text-[#666666]">Duration</dt>
+            <dd className="whitespace-nowrap text-sm font-semibold text-[#1C1C1C]">
+              {duration}
+            </dd>
+          </div>
+        </dl>
 
-        <div className="relative h-24 overflow-hidden rounded-2xl bg-[#FFF8E6] sm:h-28">
-          <svg
-            aria-hidden="true"
-            className="absolute inset-0 size-full p-3.5"
-            preserveAspectRatio="none"
-            viewBox="0 0 100 100"
-          >
-            {visibleRoutePoints.length > 1 && (
-              <>
-                <polyline
-                  fill="none"
-                  points={route}
-                  stroke="#1C1C1C"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
+        <div
+          className={`grid items-end gap-4 ${
+            rating === undefined ? "grid-cols-1" : "grid-cols-[1fr_auto]"
+          }`}
+        >
+          <div>
+            <div className="flex items-baseline justify-between gap-2">
+              <p className="text-xs text-[#666666]">Difficulty</p>
+              <p className="text-right text-xs font-semibold text-[#1C1C1C]">
+                {difficulty}{" "}
+                <span className="font-normal text-[#666666]">
+                  {difficultyScale}/5
+                </span>
+              </p>
+            </div>
+            <div
+              aria-label={`${difficulty}, ${difficultyScale} out of 5 difficulty`}
+              aria-valuemax={5}
+              aria-valuemin={1}
+              aria-valuenow={difficultyScale}
+              className="mt-2 flex gap-1.5"
+              role="progressbar"
+            >
+              {Array.from({ length: 5 }, (_, index) => (
+                <span
+                  aria-hidden="true"
+                  className={`h-2 flex-1 rounded-sm ${index < difficultyScale ? "bg-primary" : "border border-[#E5E5E5] bg-white"}`}
+                  key={index}
                 />
-                <circle cx={start?.[0]} cy={start?.[1]} fill="#1C1C1C" r="3" />
-                <circle cx={end?.[0]} cy={end?.[1]} fill="#1C1C1C" r="3" />
-              </>
-            )}
-          </svg>
+              ))}
+            </div>
+            <div
+              aria-hidden="true"
+              className="mt-1 flex justify-between text-[10px] text-[#666666]"
+            >
+              <span>Easy</span>
+              <span>Challenging</span>
+            </div>
+          </div>
+          {rating !== undefined && (
+            <div>
+              <p className="flex items-center gap-1 text-sm font-semibold text-[#1C1C1C]">
+                {rating.toFixed(1)}
+                <Star
+                  aria-hidden="true"
+                  className="fill-primary text-primary"
+                  size={15}
+                />
+              </p>
+              <p className="text-xs text-[#666666]">Rating</p>
+            </div>
+          )}
         </div>
       </div>
     </article>

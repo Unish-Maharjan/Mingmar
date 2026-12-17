@@ -97,17 +97,17 @@ export default function PageTransition() {
   return (
     <div
       aria-hidden="true"
-      className="invisible pointer-events-auto fixed inset-0 z-[100] flex items-center justify-center bg-primary opacity-0"
+      className="invisible pointer-events-auto fixed inset-0 z-[100] flex items-center justify-center bg-[#ffffff] opacity-0"
       ref={overlayRef}
     >
       <div className="relative flex size-[min(60vw,420px)] items-center justify-center">
         <Image
           alt=""
-          className="object-contain object-center mix-blend-multiply"
+          className="object-contain object-center"
           fill
           priority
           sizes="(max-width: 640px) 60vw, 420px"
-          src="/logo/transition.png"
+          src="/logo/transition.svg"
         />
       </div>
     </div>

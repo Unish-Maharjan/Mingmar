@@ -20,9 +20,6 @@ export default function Hero() {
             <span className="block">My Mountains.</span>
             <span className="block text-primary">My Journey.</span>
           </h1>
-          <p className="mt-6 text-lg text-center text-white/90 sm:text-xl">
-            A life shaped by the Himalayas.
-          </p>
         </div>
     </section>
   );

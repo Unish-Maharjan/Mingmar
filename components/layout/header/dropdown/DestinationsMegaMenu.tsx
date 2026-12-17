@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, ChevronRight } from "lucide-react";
@@ -10,6 +11,12 @@ import {
   type AdventureId,
 } from "./destinationsMenuData";
 
+const adventureImages: Record<AdventureId, string> = {
+  trekking: "/images/trekking-hero.jpg",
+  expeditions: "/images/hero.webp",
+  activities: "/images/hero-1.jpg",
+};
+
 function DestinationsPanel() {
   const [selectedAdventure, setSelectedAdventure] =
     useState<AdventureId>("trekking");
@@ -19,7 +26,7 @@ function DestinationsPanel() {
     ) ?? nepalAdventures[0];
 
   return (
-    <div className="grid gap-6 md:grid-cols-[0.8fr_1.2fr_2.4fr] lg:gap-12">
+    <div className="grid gap-6 md:grid-cols-[0.8fr_1.1fr_1.6fr_1.5fr] lg:gap-10">
       <section>
         <h2 className="mb-4 text-xs font-semibold uppercase tracking-wide text-[#666666]">
           Destinations
@@ -27,7 +34,7 @@ function DestinationsPanel() {
         <button
           aria-controls="nepal-adventures"
           aria-expanded="true"
-          className="flex w-full items-center justify-between border-l-2 border-primary bg-[#FFF8E6] px-3 py-3 text-left text-sm font-semibold text-[#1C1C1C]"
+          className="flex w-full items-center justify-between rounded-lg border-l-2 border-primary bg-[#FFF8E6] px-3 py-3 text-left text-sm font-semibold text-[#1C1C1C] transition-colors duration-200 hover:bg-primary"
           onFocus={() => setSelectedAdventure("trekking")}
           onMouseEnter={() => setSelectedAdventure("trekking")}
           type="button"
@@ -48,10 +55,10 @@ function DestinationsPanel() {
             return (
               <li key={adventure.id}>
                 <Link
-                  className={`flex w-full items-center justify-between px-3 py-3 text-left text-sm ${
+                  className={`flex w-full items-center justify-between rounded-lg px-3 py-3 text-left text-sm transition-colors duration-200 hover:bg-primary hover:text-[#1C1C1C] ${
                     isActive
                       ? "border-l-2 border-primary bg-[#FFF8E6] font-semibold text-[#1C1C1C]"
-                      : "border-l-2 border-transparent text-[#666666] hover:bg-[#FFF8E6] hover:text-[#1C1C1C]"
+                      : "border-l-2 border-transparent text-[#666666]"
                   }`}
                   onFocus={() => setSelectedAdventure(adventure.id)}
                   onMouseEnter={() => setSelectedAdventure(adventure.id)}
@@ -74,7 +81,7 @@ function DestinationsPanel() {
           {activeAdventure.packages.slice(0, 4).map((item) => (
             <li className="border-b border-[#E5E5E5] last:border-b-0" key={item.href}>
               <Link
-                className="grid grid-cols-[1fr_auto] items-center gap-x-4 px-2 py-4 text-sm text-[#1C1C1C] hover:bg-[#FFF8E6]"
+                className="grid grid-cols-[1fr_auto] items-center gap-x-4 rounded-lg px-2 py-4 text-sm text-[#1C1C1C] transition-colors duration-200 hover:bg-primary"
                 href={item.href}
               >
                 <span>{item.label}</span>
@@ -96,6 +103,16 @@ function DestinationsPanel() {
           <ArrowRight aria-hidden="true" size={16} />
         </Button>
       </section>
+
+      <div className="relative min-h-[260px] overflow-hidden rounded-xl bg-[#1C1C1C]">
+        <Image
+          alt={activeAdventure.label}
+          className="object-cover"
+          fill
+          sizes="(max-width: 1023px) 100vw, 25vw"
+          src={adventureImages[activeAdventure.id]}
+        />
+      </div>
     </div>
   );
 }

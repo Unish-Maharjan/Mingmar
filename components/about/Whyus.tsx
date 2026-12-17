@@ -27,7 +27,7 @@ export default function WhyChooseUs() {
   return (
     <section
       aria-labelledby="why-choose-us-heading"
-      className="bg-[#f3f3f3] px-5 py-20 sm:px-8 lg:px-12 lg:py-28"
+      className="bg-[#f3f3f3] px-5 py-20 sm:px-8 bg-background lg:px-12 lg:py-28"
     
     >
       <div className="mx-auto max-w-7xl">
@@ -41,13 +41,13 @@ export default function WhyChooseUs() {
 
         </div>
 
-        <dl className="why-list mt-14 grid gap-x-12 gap-y-12 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-y-16">
+        <dl className="why-list mt-14 grid gap-x-12 gap-y-12 sm:grid-cols-2 text-center lg:mt-16 lg:grid-cols-3 lg:gap-y-16">
           {reasons.map(({ icon: Icon, title, description }) => (
             <div className="why-item" key={title}>
               <dt className="mt-4 font-sans text-lg font-semibold uppercase leading-snug text-[#1C1C1C] sm:text-xl">
                 <Icon
                   aria-hidden="true"
-                  className="mb-4 block text-primary"
+                  className="mx-auto mb-4 block text-primary"
                   size={32}
                   strokeWidth={1.8}
                 />

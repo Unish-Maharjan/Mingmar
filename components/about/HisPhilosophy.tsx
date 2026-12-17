@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+import { BookOpen, Compass, HeartHandshake } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -10,17 +11,17 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const principles = [
   {
-    number: "01",
+    icon: Compass,
     title: "Learn from local knowledge",
     text: "Let the people and places along the route shape the journey.",
   },
   {
-    number: "02",
+    icon: HeartHandshake,
     title: "Travel with respect",
     text: "Make room for local customs and the character of each community.",
   },
   {
-    number: "03",
+    icon: BookOpen,
     title: "Carry the story with you",
     text: "Leave with more than photographs: take home a deeper connection.",
   },
@@ -58,37 +59,48 @@ export default function HisPhilosophy() {
       ref={sectionRef}
     >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
-        <h2
-          className="ph-content mb-10 text-4xl font-bold leading-tight text-center text-[#1C1C1C] sm:mb-12 sm:text-5xl"
-          id="his-philosophy-heading"
-        >
-          The mountains are more than a destination.
-        </h2>
+        <div className="ph-content mx-auto mb-12 max-w-2xl text-center lg:mb-16">
+          <h2
+            className="text-4xl font-bold leading-tight text-[#1C1C1C] sm:text-5xl"
+            id="his-philosophy-heading"
+          >
+            The mountains are more than a destination.
+          </h2>
+       
+        </div>
 
         <div className="grid items-center gap-10 md:grid-cols-2 lg:gap-16">
-        <div className="ph-content relative aspect-[4/5] max-h-[620px] overflow-hidden bg-[#1C1C1C]">
-          <Image
-            alt="Mingmar Sherpa in the Himalayas"
-            className="object-cover object-top"
-            fill
-            sizes="(max-width: 767px) 100vw, 45vw"
-            src="/mingmar%20images/mingmar.jpeg"
-          />
-        </div>
+          <div className="ph-content relative aspect-[4/5] max-h-[620px] overflow-hidden bg-[#1C1C1C]">
+            <Image
+              alt="Mingmar Sherpa in the Himalayas"
+              className="object-cover object-top"
+              fill
+              sizes="(max-width: 767px) 100vw, 45vw"
+              src="/mingmar%20images/mingmar.jpeg"
+            />
+          </div>
 
-        <div>
-          <ol className="border-t border-[#E5E5E5]">
-            {principles.map((principle) => (
-              <li className="ph-content grid grid-cols-[3rem_1fr] gap-4 border-b border-[#E5E5E5] py-6 sm:py-7" key={principle.number}>
-                <span className="pt-1 text-sm font-semibold text-primary">{principle.number}</span>
-                <div>
-                  <h3 className="text-xl font-semibold text-[#1C1C1C] sm:text-2xl">{principle.title}</h3>
-                  <p className="mt-2 text-base leading-7 text-[#666666]">{principle.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+          <ul className="border-t border-[#E5E5E5]">
+            {principles.map((principle) => {
+              const Icon = principle.icon;
+              return (
+                <li
+                  className="ph-content grid grid-cols-[2.5rem_1fr] gap-5 border-b border-[#E5E5E5] py-6 sm:py-8"
+                  key={principle.title}
+                >
+                  <span className="pt-1 text-primary">
+                    <Icon aria-hidden="true" className="h-7 w-7" />
+                  </span>
+                  <div>
+                    <h3 className="text-xl font-semibold text-[#1C1C1C] sm:text-2xl">
+                      {principle.title}
+                    </h3>
+                    <p className="mt-2 text-base leading-7 text-[#666666]">{principle.text}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>
